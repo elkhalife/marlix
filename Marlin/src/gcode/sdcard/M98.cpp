@@ -39,8 +39,8 @@
 void GcodeSuite::M98() {
   if (card.isMounted() && parser.seen('P')) {
     char *path = parser.value_string();
-    char *lb = strchr(p, ' ');
-    if (!lb) lb = strchr(p, ';');
+    char *lb = strchr(path, ' ');
+    if (!lb) lb = strchr(path, ';');
     if (lb) *lb = '\0';
     card.runMacro(path);
   }
