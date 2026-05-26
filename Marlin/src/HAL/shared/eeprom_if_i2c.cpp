@@ -39,12 +39,23 @@
   #define eWire Wire
 #endif
 
+template <typename WireType>
+static auto _eeprom_wire_begin(WireType &wire, const uint8_t sda, const uint8_t scl, int)
+  -> decltype(wire.begin(sda, scl), void()) {
+  wire.begin(sda, scl);
+}
+
+template <typename WireType>
+static void _eeprom_wire_begin(WireType &wire, const uint8_t, const uint8_t, long) {
+  wire.begin();
+}
+
 void eeprom_init() {
-  eWire.begin(
-    #if PINS_EXIST(I2C_SCL, I2C_SDA) && DISABLED(SOFT_I2C_EEPROM)
-      uint8_t(I2C_SDA_PIN), uint8_t(I2C_SCL_PIN)
-    #endif
-  );
+  #if PINS_EXIST(I2C_SCL, I2C_SDA) && DISABLED(SOFT_I2C_EEPROM)
+    _eeprom_wire_begin(eWire, uint8_t(I2C_SDA_PIN), uint8_t(I2C_SCL_PIN), 0);
+  #else
+    eWire.begin();
+  #endif
 }
 
 #if ENABLED(USE_SHARED_EEPROM)
