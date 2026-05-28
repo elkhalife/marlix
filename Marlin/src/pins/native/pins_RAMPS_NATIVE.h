@@ -657,6 +657,7 @@
       //#define LCD_SCREEN_ROTATE            180  // 0, 90, 180, 270
 
     #elif ENABLED(MINIPANEL)
+      // NOTE: MINIPANEL pins are raw Mega pin numbers (no EXP connector); cannot use lcd/MINIPANEL.h tokens.
 
       #define BEEPER_PIN                      42
       // not connected to a pin

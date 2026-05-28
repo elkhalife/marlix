@@ -490,6 +490,7 @@
       #define KILL_PIN                        64
 
     #elif ENABLED(MINIPANEL)
+      // NOTE: MINIPANEL pins are raw pin numbers (no EXP connector); cannot use lcd/MINIPANEL.h tokens.
 
       #define BEEPER_PIN                      42
       // not connected to a pin

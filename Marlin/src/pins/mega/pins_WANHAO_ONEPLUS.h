@@ -94,6 +94,7 @@
 // LCD / Controller (Integrated MINIPANEL)
 //
 #if ENABLED(MINIPANEL)
+  // NOTE: MINIPANEL pins use board-specific raw numbers (no EXP connector); cannot use lcd/MINIPANEL.h tokens.
   #define DOGLCD_A0                           40
   #define DOGLCD_CS                           41
   #define LCD_BACKLIGHT_PIN                   65  // Backlight LED on A11/D65

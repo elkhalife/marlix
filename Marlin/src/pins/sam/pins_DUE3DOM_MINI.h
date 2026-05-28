@@ -161,6 +161,7 @@
     #define BEEPER_PIN                        -1
 
   #elif ENABLED(MINIPANEL)
+    // NOTE: MINIPANEL pins use board-specific raw numbers (no EXP connector); cannot use lcd/MINIPANEL.h tokens.
 
     #define BTN_EN1                           52
     #define BTN_EN2                           50

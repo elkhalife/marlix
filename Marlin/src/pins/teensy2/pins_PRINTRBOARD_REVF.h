@@ -232,6 +232,7 @@
     #define LCD_SCREEN_ROTATE                180  // 0, 90, 180, 270
 
   #elif ENABLED(MINIPANEL)
+    // NOTE: MINIPANEL wired to Teensy2/Printrboard-specific pins (no EXP1/EXP2); cannot use lcd/MINIPANEL.h tokens.
 
     #if DISABLED(USE_INTERNAL_SD)
       //      PIN       FASTIO PIN#  ATUSB90 PIN# Teensy2.0++ PIN#  Printrboard RevF Conn.   MKSLCD12864 PIN#

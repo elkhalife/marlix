@@ -851,6 +851,7 @@
       #endif
 
     #elif ENABLED(MINIPANEL)
+      // NOTE: MINIPANEL wired to AUX2 connector (not EXP1/EXP2); cannot use lcd/MINIPANEL.h tokens.
 
       #ifndef BEEPER_PIN
         #define BEEPER_PIN               AUX2_08

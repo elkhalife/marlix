@@ -187,6 +187,7 @@
     #define LCD_BACKLIGHT_PIN               PC1   // 33
 
   #elif ENABLED(MINIPANEL)
+    // NOTE: MINIPANEL wired to STM32 port pins (no EXP connector); cannot use lcd/MINIPANEL.h tokens.
 
     #define BEEPER_PIN                      PC10  // 42
     // Pins for DOGM SPI LCD Support

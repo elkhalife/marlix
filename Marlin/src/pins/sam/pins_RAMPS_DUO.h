@@ -91,6 +91,7 @@
       #define BTN_ENC                         66
 
     #elif ENABLED(MINIPANEL)
+      // NOTE: Overrides pins_RAMPS.h AUX2 assignments with Due-specific raw numbers.
 
       #undef DOGLCD_CS
       #define DOGLCD_CS                       69
