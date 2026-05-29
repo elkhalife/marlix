@@ -132,6 +132,8 @@
 
 #if HAS_WIRED_LCD
   #if ANY(MKS_12864OLED, MKS_12864OLED_SSD1306)
+
+    // NOTE: Kept inline — ARTILLERY_RUBY swaps DC/RS vs. standard MKS OLED wiring.
     #define LCD_PINS_DC              EXP1_07_PIN  // Set as output on init
     #define LCD_PINS_RS              EXP1_06_PIN  // Pull low for 1s to init
     // DOGM SPI LCD Support

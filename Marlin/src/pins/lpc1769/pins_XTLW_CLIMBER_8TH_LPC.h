@@ -254,6 +254,6 @@
 
     #endif // !FYSETC_MINI_12864
 
-  #endif // !MKS_12864OLED_SSD1306
+  #endif // !MKS_12864OLED / MKS_12864OLED_SSD1306
 
 #endif // HAS_WIRED_LCD
