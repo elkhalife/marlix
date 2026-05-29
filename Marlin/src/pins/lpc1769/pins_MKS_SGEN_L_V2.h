@@ -296,7 +296,7 @@
   #define LCD_SDSS_PIN               EXP2_04_PIN
 
   // MKS_12864OLED / MKS_12864OLED_SSD1306: migrated to pins/lcd/MKS_12864OLED.h
-  #if HAS_SPI_TFT                                   // Config for Classic UI (emulated DOGM) and Color UI
+  #if HAS_SPI_TFT                                 // Config for Classic UI (emulated DOGM) and Color UI
 
     #define TFT_CS_PIN               EXP1_07_PIN
     #define TFT_DC_PIN               EXP1_08_PIN
