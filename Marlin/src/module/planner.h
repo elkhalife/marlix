@@ -1250,14 +1250,6 @@ class Planner {
     #endif // HAS_JUNCTION_DEVIATION
 };
 
-#if HAS_Y_AXIS
-  #define PLANNER_XY_FEEDRATE_MM_S _MIN(planner.settings.max_feedrate_mm_s[X_AXIS], planner.settings.max_feedrate_mm_s[Y_AXIS])
-#elif HAS_X_AXIS
-  #define PLANNER_XY_FEEDRATE_MM_S planner.settings.max_feedrate_mm_s[X_AXIS]
-#else
-  #define PLANNER_XY_FEEDRATE_MM_S 60.0f
-#endif
-
 #define XYZ_HAS_STEPS(B) NUM_AXIS_ANY( \
   B->steps.a, B->steps.b, B->steps.c,  \
   B->steps.i, B->steps.j, B->steps.k,  \
