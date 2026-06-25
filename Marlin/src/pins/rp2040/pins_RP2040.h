@@ -262,7 +262,20 @@
 // LCDs and Controllers //
 //////////////////////////
 
-#if ANY(TFT_COLOR_UI, TFT_CLASSIC_UI, TFT_LVGL_UI)
+#if ENABLED(CR10_STOCKDISPLAY)
+
+  // Migrated to pins/lcd
+  // TODO: Define RP2020 single-plug EXP adapter
+  #define EXP1_01_PIN                         37  // BEEPER
+  #define EXP1_02_PIN                         35  // ENC
+  #define EXP1_03_PIN                         17  // EN1
+  #define EXP1_04_PIN                         41  // KILL
+  #define EXP1_05_PIN                         23  // EN2
+  #define EXP1_06_PIN                         25  // D4
+  #define EXP1_07_PIN                         27  // RS
+  #define EXP1_08_PIN                         29  // EN
+
+#elif ANY(TFT_COLOR_UI, TFT_CLASSIC_UI, TFT_LVGL_UI)
 
   #define TFT_A0_PIN                          43
   #define TFT_CS_PIN                          49
@@ -331,17 +344,7 @@
 
   #else
 
-    #if ENABLED(CR10_STOCKDISPLAY)
-
-      #define LCD_PINS_RS                     27
-      #define LCD_PINS_EN                     29
-      #define LCD_PINS_D4                     25
-
-      #if !IS_NEWPANEL
-        #define BEEPER_PIN                    37
-      #endif
-
-    #elif ENABLED(ZONESTAR_LCD)
+    #if ENABLED(ZONESTAR_LCD)
 
       #define LCD_PINS_RS                     64
       #define LCD_PINS_EN                     44
@@ -353,6 +356,8 @@
     #else
 
       #if ANY(MKS_12864OLED, MKS_12864OLED_SSD1306)
+
+        // NOTE: Kept inline — RP2040 uses raw pin numbers (not EXP tokens) for MKS OLED wiring.
         #define LCD_PINS_DC                   25  // Set as output on init
         #define LCD_PINS_RS                   27  // Pull low for 1s to init
         // DOGM SPI LCD Support
@@ -396,15 +401,10 @@
 
       #define BEEPER_PIN                      37
 
-      #if ENABLED(CR10_STOCKDISPLAY)
-        #define BTN_EN1                       17
-        #define BTN_EN2                       23
-      #else
-        #define BTN_EN1                       31
-        #define BTN_EN2                       33
-      #endif
-
       #define BTN_ENC                         35
+      #define BTN_EN1                         31
+      #define BTN_EN2                         33
+
       #define SD_DETECT_PIN                   49
       #define KILL_PIN                        41
 
@@ -470,6 +470,7 @@
       #define KILL_PIN                        41
 
     #elif ENABLED(MKS_MINI_12864)
+    // NOTE: Kept inline — RP2040 uses raw pin numbers (not EXP tokens) for MKS MINI 12864.
 
       #define DOGLCD_A0                       27
       #define DOGLCD_CS                       25
@@ -492,26 +493,7 @@
       #define KILL_PIN                        64
 
     #elif ENABLED(MINIPANEL)
-
-      #define BEEPER_PIN                      42
-      // not connected to a pin
-      #define LCD_BACKLIGHT_PIN               65  // backlight LED on A11/D65
-
-      #define DOGLCD_A0                       44
-      #define DOGLCD_CS                       66
-
-      // GLCD features
-      // Uncomment screen orientation
-      //#define LCD_SCREEN_ROT_90
-      //#define LCD_SCREEN_ROT_180
-      //#define LCD_SCREEN_ROT_270
-
-      #define BTN_EN1                         40
-      #define BTN_EN2                         63
-      #define BTN_ENC                         59
-
-      #define SD_DETECT_PIN                   49
-      #define KILL_PIN                        64
+      #define ADAPTER_RAMPS_AUX2        // MINIPANEL wired to AUX-2; see lcd/adapters.h
 
     #elif ENABLED(ZONESTAR_LCD)
 

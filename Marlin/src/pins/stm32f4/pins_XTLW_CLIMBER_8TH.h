@@ -220,6 +220,7 @@
 #if IS_TFTGLCD_PANEL
 
   #if ENABLED(TFTGLCD_PANEL_SPI)
+    // NOTE: XTLW_CLIMBER_8TH uses EXP2_08 for TFTGLCD_CS (non-standard vs. EXP2_03 default)
     #define TFTGLCD_CS               EXP2_08_PIN
   #endif
 
@@ -229,6 +230,7 @@
   #define BTN_ENC                    EXP1_09_PIN
 
   #if ENABLED(MKS_MINI_12864)
+  // NOTE: Kept inline — XTLW_CLIMBER_8TH swaps DOGLCD and BTN pin slots vs. standard.
 
     #define DOGLCD_A0                EXP1_04_PIN
     #define DOGLCD_CS                EXP1_05_PIN
@@ -246,6 +248,7 @@
     #define LCD_PINS_D4              EXP1_06_PIN
 
     #if ENABLED(FYSETC_MINI_12864)
+    // NOTE: Kept inline — XTLW_CLIMBER_8TH swaps DOGLCD_CS/A0 vs. standard EXP1 layout.
       #define DOGLCD_CS              EXP1_08_PIN
       #define DOGLCD_A0              EXP1_07_PIN
       //#define LCD_BACKLIGHT_PIN           -1
